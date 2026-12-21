@@ -6,6 +6,7 @@
 <title>RizyFlow — Catat uang harianmu, tanpa ribet</title>
 <meta name="description" content="RizyFlow: aplikasi pencatat keuangan pribadi berbahasa Indonesia. Catat pemasukan, pengeluaran, dan tabungan di satu tempat. Download APK gratis untuk Android.">
 <meta name="theme-color" content="#FF8500">
+<meta name="color-scheme" content="light">
 <meta property="og:title" content="RizyFlow — Catat uang harianmu, tanpa ribet">
 <meta property="og:description" content="Aplikasi pencatat keuangan pribadi untuk Android. Download APK gratis.">
 <meta property="og:image" content="icon-512.png">
@@ -13,14 +14,12 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
+  color-scheme:light;
   --bg:#FBF5E9; --bg2:#FFF1DC; --ink:#17130C; --muted:#6B6457; --card:#FFFFFF; --line:#EADFC8;
   --orange:#FF8500; --orange-d:#E27300; --orange-l:#FFB36B; --teal:#12B3A8; --teal-d:#0B7F77; --teal-l:#D8F3F0; --lime:#E2F04F;
   --glass:rgba(251,245,233,.72);
   --shadow:0 22px 44px -20px rgba(120,70,0,.4);
   --ease:cubic-bezier(.22,1,.36,1);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#15100A;--bg2:#1E160C;--ink:#FBF3E4;--muted:#B8AE9C;--card:#211A11;--line:#3A2E1D;--teal-l:#10312F;--teal-d:#4FD1C7;--glass:rgba(21,16,10,.72);--shadow:0 22px 44px -20px rgba(0,0,0,.8)}
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -78,35 +77,40 @@ h1 em{font-style:normal;color:var(--orange)}
 .trust span{display:inline-flex;align-items:center;gap:7px}
 .trust svg{width:18px;height:18px;color:var(--teal)}
 
-.phones{--mx:0;--my:0;position:relative;height:580px;display:flex;justify-content:center;perspective:1000px}
-.phone{position:absolute;width:232px;border-radius:36px;padding:8px;background:#17130C;box-shadow:var(--shadow);transition:transform .35s var(--ease)}
-.phone img{display:block;width:100%;height:auto;border-radius:29px}
-.phone .fl{animation:float 6s ease-in-out infinite}
-.phone.a{left:1%;top:70px;transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-10px)) rotate(-8deg);z-index:1}
-.phone.a .fl{animation-delay:-2s}
-.phone.b{left:50%;margin-left:-128px;top:6px;width:256px;z-index:3;transform:translate(calc(var(--mx)*10px),calc(var(--my)*8px))}
-.phone.c{right:1%;top:84px;transform:translate(calc(var(--mx)*-20px),calc(var(--my)*-12px)) rotate(8deg);z-index:2}
-.phone.c .fl{animation-delay:-4s}
-@keyframes float{50%{transform:translateY(-12px)}}
+.phones{--mx:0;--my:0;position:relative;height:540px;display:grid;place-items:center}
+.disc{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC98F,#FF9A2E 70%);box-shadow:inset 0 -30px 60px rgba(200,90,0,.25)}
+.ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(226,115,0,.4)}
+.ring.r1{width:480px;height:480px;animation:spin 60s linear infinite}
+.ring.r2{width:560px;height:560px;border-color:rgba(18,179,168,.35);animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* satu gaya bingkai HP untuk semua layar */
+.device{--w:220px;display:block;position:relative;width:var(--w);padding:24px 7px 8px;border-radius:calc(var(--w)*.17);background:linear-gradient(145deg,#34343a,#0e0e11);box-shadow:inset 0 0 0 1.5px #55555c,0 34px 50px -24px rgba(120,60,0,.55);flex:none}
+.device:before{content:"";position:absolute;z-index:2;top:9px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#050506;box-shadow:0 0 0 2px #1b1b1f}
+.device:after{content:"";position:absolute;right:-3px;top:22%;width:3px;height:12%;border-radius:0 3px 3px 0;background:#2a2a2f}
+.device img{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.1) calc(var(--w)*.1) calc(var(--w)*.13) calc(var(--w)*.13)}
+.phones .device{z-index:3;transform:translate(calc(var(--mx)*10px),calc(var(--my)*8px))}
+.phones .device .fl{animation:float 6s ease-in-out infinite}
 .enter{opacity:0;animation:pop 1s var(--ease) forwards;animation-delay:var(--d)}
-@keyframes pop{from{opacity:0;translate:0 60px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pop{from{opacity:0;translate:0 50px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
 .chip{position:absolute;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
 .chip b{display:block;font-size:.95rem}
 .chip small{display:block;color:var(--muted);font-weight:600;font-size:.72rem}
 .chip .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:1rem}
-.chip.c1{left:-9%;top:128px;animation-delay:-1s}
+.chip.c1{left:2%;top:34%;animation-delay:-1s}
 .chip.c1 .dot{background:#FFE2C2}
-.chip.c2{right:-2%;bottom:90px;animation-delay:-3s}
+.chip.c2{right:2%;bottom:20%;animation-delay:-3s}
 .chip.c2 .dot{background:var(--teal-l)}
+@keyframes float{50%{transform:translateY(-10px)}}
 
 @media(max-width:900px){
   .hero{padding-top:104px}
   .hero-grid{grid-template-columns:1fr;text-align:center}
   .lead{margin-inline:auto}.cta,.trust{justify-content:center}
-  .phones{height:500px}.phone{width:184px}.phone.b{width:206px;margin-left:-103px}
-  .chip.c1{left:0;top:120px}.chip.c2{right:0;bottom:70px}
+  .phones{height:470px}.disc{width:340px;height:340px}.ring.r1{width:400px;height:400px}.ring.r2{width:460px;height:460px}
+  .device{--w:200px}
+  .chip.c1{left:0}.chip.c2{right:0}
 }
-@media(max-width:480px){.phone.a{left:-8%}.phone.c{right:-8%}.chip{transform:scale(.88)}.chip.c1{left:-2%}.chip.c2{right:-2%}}
+@media(max-width:480px){.chip{transform:scale(.88)}.chip.c1{left:-3%}.chip.c2{right:-3%}.ring.r2{display:none}}
 
 /* marquee */
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0;margin-top:24px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -119,7 +123,6 @@ h1 em{font-style:normal;color:var(--orange)}
 /* sections */
 section{padding:88px 0}
 .eyebrow{color:var(--orange-d);font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-@media(prefers-color-scheme:dark){.eyebrow{color:var(--orange)}}
 h2{font-size:clamp(1.9rem,4.2vw,2.8rem);letter-spacing:-.035em;line-height:1.08;font-weight:900;margin-bottom:12px}
 .sub{color:var(--muted);max-width:36em;margin-bottom:44px;font-size:1.05rem}
 .head{margin-bottom:0}
@@ -138,7 +141,6 @@ h2{font-size:clamp(1.9rem,4.2vw,2.8rem);letter-spacing:-.035em;line-height:1.08;
 .card h3{font-size:1.2rem;margin-bottom:6px;letter-spacing:-.015em}
 .card p{color:var(--muted);font-size:.97rem;max-width:30em}
 .i1{background:#FFE2C2}.i2{background:var(--teal-l)}.i3{background:#F3F8B8}.i4{background:#FFD9D0}.i5{background:#E3E1FA}.i6{background:#DDF3D3}
-@media(prefers-color-scheme:dark){.i1{background:#4A2C0E}.i3{background:#3C4010}.i4{background:#4A2219}.i5{background:#2B2850}.i6{background:#1E3A17}}
 @media(max-width:860px){.s4,.s3,.s2{grid-column:span 6}.s2.half{grid-column:span 3}}
 @media(max-width:560px){.s2.half{grid-column:span 6}.card{padding:24px}}
 
@@ -179,9 +181,8 @@ h2{font-size:clamp(1.9rem,4.2vw,2.8rem);letter-spacing:-.035em;line-height:1.08;
 .showcase{background:var(--bg2);border-block:1px solid var(--line)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
 .shot{text-align:center}
-.shot .frame{display:block;width:min(100%,260px);margin:0 auto 18px;padding:8px;background:#17130C;border-radius:36px;box-shadow:var(--shadow);transition:transform .5s var(--ease)}
-.shot:hover .frame{transform:translateY(-10px) rotate(-1.5deg)}
-.shot img{display:block;width:100%;height:auto;border-radius:29px}
+.shot .device{margin:0 auto 20px;transition:transform .5s var(--ease)}
+.shot:hover .device{transform:translateY(-8px)}
 .shot h3{font-size:1.05rem}.shot p{color:var(--muted);font-size:.93rem}
 @media(max-width:760px){
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:-20px;padding:8px 20px 20px;scrollbar-width:none}
@@ -281,9 +282,8 @@ footer a{color:var(--muted);text-underline-offset:3px}
       </div>
 
       <div class="phones" id="phones" aria-hidden="true">
-        <div class="phone a enter" style="--d:350ms"><div class="fl"><img src="onboarding.webp" alt="" width="540" height="1170"></div></div>
-        <div class="phone c enter" style="--d:500ms"><div class="fl"><img src="saku.webp" alt="" width="540" height="1170"></div></div>
-        <div class="phone b enter" style="--d:200ms"><div class="fl"><img src="beranda.webp" alt="" width="540" height="1170"></div></div>
+        <div class="disc"></div><div class="ring r1"></div><div class="ring r2"></div>
+        <div class="device enter" style="--d:250ms"><div class="fl"><img src="beranda.webp" alt="" width="540" height="1170"></div></div>
         <div class="chip c1"><span class="dot">☕</span><span><b>Keluar Rp 22.000</b><small>“ngopi 22rb”</small></span></div>
         <div class="chip c2"><span class="dot">👛</span><span><b>Jatah hari ini</b><small>Rp 15.000</small></span></div>
       </div>
@@ -357,9 +357,9 @@ footer a{color:var(--muted);text-underline-offset:3px}
         <p class="sub">Geser untuk melihat beberapa layar utama aplikasinya.</p>
       </div>
       <div class="shots">
-        <figure class="shot rv"><span class="frame"><img src="onboarding.webp" alt="Layar sambutan RizyFlow" width="540" height="1170" loading="lazy"></span><h3>Sambutan</h3><p>Mulai dengan satu tombol.</p></figure>
-        <figure class="shot rv" style="--d:100ms"><span class="frame"><img src="beranda.webp" alt="Beranda RizyFlow" width="540" height="1170" loading="lazy"></span><h3>Beranda</h3><p>Saldo, catat cepat, dan aksi cepat.</p></figure>
-        <figure class="shot rv" style="--d:200ms"><span class="frame"><img src="saku.webp" alt="Pengaturan Saku" width="540" height="1170" loading="lazy"></span><h3>Saku</h3><p>Atur jatah harianmu.</p></figure>
+        <figure class="shot rv"><span class="device"><img src="onboarding.webp" alt="Layar sambutan RizyFlow" width="540" height="1170" loading="lazy"></span><h3>Sambutan</h3><p>Mulai dengan satu tombol.</p></figure>
+        <figure class="shot rv" style="--d:100ms"><span class="device"><img src="beranda.webp" alt="Beranda RizyFlow" width="540" height="1170" loading="lazy"></span><h3>Beranda</h3><p>Saldo, catat cepat, dan aksi cepat.</p></figure>
+        <figure class="shot rv" style="--d:200ms"><span class="device"><img src="saku.webp" alt="Pengaturan Saku" width="540" height="1170" loading="lazy"></span><h3>Saku</h3><p>Atur jatah harianmu.</p></figure>
       </div>
     </div>
   </section>
